@@ -93,16 +93,38 @@
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
 
-  /* ---------- Escopo: cadeado da Temporada ---------- */
+  /* ---------- Escopo 4.0: cards horizontais, accordion independente por etapa ---------- */
   (function () {
-    var btn = $(".scope-lock");
-    var body = $("#scopeTemporada");
-    if (!btn || !body) return;
-    btn.addEventListener("click", function () {
-      var opening = body.hidden;
-      body.hidden = !opening;
-      btn.setAttribute("aria-expanded", String(opening));
-      btn.classList.toggle("is-open", opening);
+    var cards = $$(".scope4-card");
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      var btn = $(".scope4-cta", card);
+      var more = $(".scope4-more", card);
+      var inner = $(".scope4-more-in", more);
+
+      btn.addEventListener("click", function () {
+        var opening = !card.classList.contains("is-open");
+        card.classList.toggle("is-open", opening);
+        btn.setAttribute("aria-expanded", String(opening));
+        more.style.maxHeight = opening ? inner.scrollHeight + "px" : "0px";
+      });
+
+      /* Recalcula a altura se a janela for redimensionada enquanto o card está aberto */
+      window.addEventListener("resize", function () {
+        if (card.classList.contains("is-open")) {
+          more.style.maxHeight = inner.scrollHeight + "px";
+        }
+      });
+
+      /* Recalcula a altura quando um <details> aninhado (ex.: "Itens que compõe a Matriz") abre/fecha */
+      $$(".scope4-sub", card).forEach(function (sub) {
+        sub.addEventListener("toggle", function () {
+          if (card.classList.contains("is-open")) {
+            more.style.maxHeight = inner.scrollHeight + "px";
+          }
+        });
+      });
     });
   })();
 
@@ -137,12 +159,11 @@
     if (!wrap || reduce) return;
     var steps = $$(".tl2-step", wrap);
     var photos = $$(".tl2-photo", wrap);
-    var ghost = $(".tl2-ghost", wrap);
     var counter = $(".tl2-counter b", wrap);
     var fill = $(".tl2-progress span", wrap);
     var n = steps.length;
     if (!n) return;
-    var vhStep = 0.7; /* vh percorridos por etapa */
+    var vhStep = 0.95; /* vh percorridos por etapa */
 
     function setHeight() {
       var vh = window.innerHeight;
@@ -158,7 +179,6 @@
       current = i;
       steps.forEach(function (s, idx) { s.classList.toggle("is-active", idx === i); });
       photos.forEach(function (m, idx) { m.classList.toggle("is-active", idx === i); });
-      if (ghost) ghost.textContent = steps[i].querySelector(".tl2-year").textContent;
       if (counter) counter.textContent = String(i + 1).padStart(2, "0");
     }
     setStep(0);
