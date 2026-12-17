@@ -711,6 +711,14 @@ details[open] > summary .plus::after { transform: rotate(0deg); }
 .pr-open { position: relative; isolation: isolate; overflow: hidden; color: #000; font-weight: 700; border-radius: 0; min-height: clamp(640px, 82vw, 880px); }
 .pr-open-bg { position: absolute; inset: 0; z-index: -2; background: var(--card-3); }
 .pr-open-bg.has-photo { background-image: url("../img/v4-IM47.jpeg"); background-size: cover; background-position: right center; background-repeat: no-repeat; }
+.pr-open::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  linear-gradient(100deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .5) 35%, rgba(0, 0, 0, .22) 60%, rgba(0, 0, 0, .08) 100%),
+  linear-gradient(0deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 30%); }
+@media (max-width: 760px) {
+  .pr-open::before { background:
+    linear-gradient(100deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .62) 45%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, 0) 30%); }
+}
 .pr-open-in { position: relative; z-index: 1; min-height: inherit; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(48px, 7vw, 88px); }
 .pr-open .terr-label { color: #fff; }
 .pr-open .terr-label i { background: #fff; }
